@@ -1,0 +1,21 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: shipment-service-route
+          uri: http://shipment-service:8081
+          predicates:
+            - Path=/api/shipments/**
+        - id: tracking-service-route
+          uri: http://tracking-service:8082
+          predicates:
+            - Path=/api/tracking/**
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
